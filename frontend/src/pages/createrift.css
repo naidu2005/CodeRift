@@ -1,0 +1,599 @@
+/* =========================================================
+   CREATE RIFT MODAL
+========================================================= */
+
+.rift-overlay {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 1100;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 25px;
+
+  background: rgba(0, 0, 0, 0.72);
+
+  backdrop-filter: blur(12px);
+
+  animation: riftFadeIn 0.2s ease;
+}
+
+.rift-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.rift-logo img {
+  width: 180px;
+  height: 60px;
+  object-fit: contain;
+  display: block;
+}
+
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.rift-card {
+  position: relative;
+
+  height: auto;
+
+  width: 100%;
+
+  max-width: 440px;
+
+  padding: 40px;
+
+  border: 1px solid rgba(157, 92, 255, 0.22);
+
+  border-radius: 10px;
+
+  background:
+    radial-gradient(
+      circle at 90% 0%,
+      rgba(157, 92, 255, 0.10),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 0% 100%,
+      rgba(0, 229, 255, 0.045),
+      transparent 35%
+    ),
+    #0b0b0f;
+
+  box-shadow:
+    0 40px 100px rgba(0, 0, 0, 0.7),
+    0 0 70px rgba(157, 92, 255, 0.08);
+
+  animation: riftSlideUp 0.25s ease;
+}
+
+
+/* =========================================================
+   CLOSE
+========================================================= */
+
+.rift-close {
+  position: absolute;
+
+  top: 17px;
+  right: 18px;
+
+  width: 32px;
+  height: 32px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  border-radius: 6px;
+
+  background: rgba(255, 255, 255, 0.025);
+
+  color: #777781;
+
+  font-size: 22px;
+
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.rift-close:hover {
+  color: #ffffff;
+
+  border-color: rgba(157, 92, 255, 0.4);
+
+  background: rgba(157, 92, 255, 0.10);
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.rift-logo {
+  margin-bottom: 30px;
+
+  color: #ffffff;
+
+  font-size: 16px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.14em;
+}
+
+.rift-logo span {
+  margin-right: 5px;
+
+  color: #9d5cff;
+}
+
+
+/* =========================================================
+   HEADING
+========================================================= */
+
+.rift-heading {
+  margin-bottom: 30px;
+}
+
+.rift-heading > span {
+  display: block;
+
+  margin-bottom: 12px;
+
+  color: #9d5cff;
+
+  font-family: "JetBrains Mono", monospace;
+
+  font-size: 9px;
+
+  letter-spacing: 0.15em;
+}
+
+.rift-heading h2 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: 37px;
+
+  font-weight: 800;
+
+  line-height: 0.95;
+
+  letter-spacing: -0.05em;
+}
+
+.rift-heading h2 strong {
+  color: #9d5cff;
+}
+
+.rift-heading p {
+  max-width: 350px;
+
+  margin-top: 17px;
+
+  color: #707079;
+
+  font-size: 12px;
+
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   FORM
+========================================================= */
+
+.rift-card form {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 25px;
+}
+
+.rift-form-group {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+.rift-form-group label {
+  color: #777781;
+
+  font-family: "JetBrains Mono", monospace;
+
+  font-size: 8px;
+
+  letter-spacing: 0.13em;
+}
+
+
+/* =========================================================
+   OPTION BUTTONS
+========================================================= */
+
+.rift-options {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 8px;
+}
+
+.rift-option {
+  height: 43px;
+
+  border: 1px solid rgba(255, 255, 255, 0.09);
+
+  border-radius: 5px;
+
+  background: rgba(255, 255, 255, 0.025);
+
+  color: #777d80;
+
+  font-family: "JetBrains Mono", monospace;
+
+  font-size: 9px;
+
+  font-weight: 600;
+
+  letter-spacing: 0.05em;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.rift-option:hover {
+  border-color: rgba(157, 92, 255, 0.35);
+
+  color: #d5d7d8;
+
+  background: rgba(157, 92, 255, 0.04);
+}
+
+
+/* SELECTED */
+
+.rift-option.selected {
+  border-color: #9d5cff;
+
+  background: rgba(157, 92, 255, 0.10);
+
+  color: #c89cff;
+
+  box-shadow:
+    inset 0 0 15px rgba(157, 92, 255, 0.05),
+    0 0 12px rgba(157, 92, 255, 0.08);
+}
+
+
+/* PLAYER OPTIONS */
+
+.rift-options:not(.difficulty-options) {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+
+/* DIFFICULTY */
+
+.difficulty-options {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.difficulty-options .rift-option.selected {
+  border-color: #00ddec;
+
+  background: rgba(0, 229, 255, 0.07);
+
+  color: #7ef5ff;
+
+  box-shadow:
+    0 0 12px rgba(0, 229, 255, 0.08);
+}
+
+
+/* =========================================================
+   INFO
+========================================================= */
+
+.rift-info {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 13px 14px;
+
+  border: 1px solid rgba(255, 255, 255, 0.06);
+
+  border-radius: 5px;
+
+  background: rgba(255, 255, 255, 0.018);
+}
+
+.rift-info-icon {
+  color: #9d5cff;
+
+  font-size: 17px;
+}
+
+.rift-info p {
+  margin: 0;
+
+  color: #666d70;
+
+  font-family: "JetBrains Mono", monospace;
+
+  font-size: 8px;
+
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   CREATE BUTTON
+========================================================= */
+
+.rift-submit {
+  width: 100%;
+
+  height: 48px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  padding: 0 17px;
+
+  border: 1px solid #a9faff;
+
+  border-radius: 5px;
+
+  background: #dfffff;
+
+  color: #172e32;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.1em;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 8px 30px rgba(0, 229, 255, 0.13);
+
+  transition: 0.2s ease;
+}
+
+.rift-submit span {
+  font-size: 18px;
+
+  line-height: 0;
+}
+
+.rift-submit:hover {
+  transform: translateY(-2px);
+
+  background: #eaffff;
+
+  box-shadow:
+    0 12px 38px rgba(0, 229, 255, 0.25);
+}
+
+.rift-submit:active {
+  transform: translateY(0);
+}
+
+
+/* =========================================================
+   CANCEL
+========================================================= */
+
+.rift-cancel {
+  margin-top: 18px;
+
+  text-align: center;
+}
+
+.rift-cancel button {
+  border: none;
+
+  background: transparent;
+
+  color: #555b5e;
+
+  font-family: "JetBrains Mono", monospace;
+
+  font-size: 8px;
+
+  letter-spacing: 0.1em;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.rift-cancel button:hover {
+  color: #9d5cff;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.rift-footer {
+  display: flex;
+
+  justify-content: center;
+
+  gap: 15px;
+
+  margin-top: 25px;
+
+  padding-top: 18px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.055);
+}
+
+.rift-footer span {
+  color: #41474a;
+
+  font-family: "JetBrains Mono", monospace;
+
+  font-size: 7px;
+
+  letter-spacing: 0.08em;
+}
+
+
+/* =========================================================
+   ANIMATION
+========================================================= */
+
+@keyframes riftFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes riftSlideUp {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(15px)
+      scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 520px) {
+
+  .rift-overlay {
+    padding: 15px;
+  }
+
+  .rift-card {
+    padding: 30px 24px;
+  }
+
+  .rift-heading h2 {
+    font-size: 32px;
+  }
+
+  .rift-footer {
+    gap: 9px;
+  }
+
+  .rift-footer span {
+    font-size: 6px;
+  }
+}
+
+/* INLINE ERROR MESSAGE */
+
+.rift-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  margin: 12px 0;
+
+  background: rgba(255, 75, 92, 0.07);
+  border: 1px solid rgba(255, 75, 92, 0.3);
+  border-radius: 6px;
+
+  color: #ff737f;
+  animation: rift-error-enter 0.2s ease;
+}
+
+.rift-error-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+
+  border: 1px solid #ff737f;
+  border-radius: 50%;
+
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.rift-error p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+@keyframes rift-error-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* LOADING AND DISABLED STATES */
+
+.rift-submit:disabled,
+.rift-option:disabled,
+.rift-close:disabled,
+.rift-cancel button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

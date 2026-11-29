@@ -1,0 +1,494 @@
+/* =========================================================
+   JOIN RIFT MODAL
+========================================================= */
+
+.join-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(12px);
+  animation: joinFadeIn 0.2s ease;
+}
+
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.join-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  padding: 40px;
+
+  border: 1px solid rgba(157, 92, 255, 0.22);
+  border-radius: 10px;
+
+  background:
+    radial-gradient(
+      circle at 90% 0%,
+      rgba(157, 92, 255, 0.10),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 0% 100%,
+      rgba(0, 229, 255, 0.045),
+      transparent 35%
+    ),
+    #0b0b0f;
+
+  box-shadow:
+    0 40px 100px rgba(0, 0, 0, 0.7),
+    0 0 70px rgba(157, 92, 255, 0.08);
+
+  animation: joinSlideUp 0.25s ease;
+}
+
+
+/* =========================================================
+   CLOSE
+========================================================= */
+
+.join-close {
+  position: absolute;
+  top: 17px;
+  right: 18px;
+
+  width: 32px;
+  height: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+
+  background: rgba(255, 255, 255, 0.025);
+
+  color: #777781;
+  font-size: 22px;
+  line-height: 1;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.join-close:hover {
+  color: #ffffff;
+  border-color: rgba(157, 92, 255, 0.4);
+  background: rgba(157, 92, 255, 0.10);
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.join-logo {
+  margin-bottom: 30px;
+
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.join-logo span {
+  margin-right: 5px;
+  color: #9d5cff;
+}
+
+
+/* =========================================================
+   HEADING
+========================================================= */
+
+.join-heading {
+  margin-bottom: 30px;
+}
+
+.join-heading > span {
+  display: block;
+  margin-bottom: 12px;
+
+  color: #9d5cff;
+
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+}
+
+.join-heading h2 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: 37px;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+.join-heading h2 strong {
+  color: #9d5cff;
+}
+
+.join-heading p {
+  max-width: 350px;
+  margin-top: 17px;
+
+  color: #707079;
+
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   FORM
+========================================================= */
+
+.join-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.join-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.join-form-group label {
+  color: #777781;
+
+  font-family: "JetBrains Mono", monospace;
+  font-size: 8px;
+  letter-spacing: 0.13em;
+}
+
+
+/* =========================================================
+   ROOM CODE INPUT
+========================================================= */
+
+.join-form-group input {
+  width: 100%;
+  height: 48px;
+  box-sizing: border-box;
+
+  padding: 0 15px;
+
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 5px;
+
+  background: rgba(255, 255, 255, 0.025);
+
+  color: #ffffff;
+
+  font-family: "JetBrains Mono", monospace;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+
+  text-align: center;
+
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.join-form-group input:focus {
+  border-color: rgba(157, 92, 255, 0.55);
+
+  background: rgba(157, 92, 255, 0.04);
+
+  box-shadow:
+    0 0 15px rgba(157, 92, 255, 0.06);
+}
+
+.join-form-group input::placeholder {
+  color: #41474a;
+
+  font-family: "JetBrains Mono", monospace;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+}
+
+
+/* =========================================================
+   INFO
+========================================================= */
+
+.join-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 13px 14px;
+
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 5px;
+
+  background: rgba(255, 255, 255, 0.018);
+}
+
+.join-info-icon {
+  color: #9d5cff;
+  font-size: 17px;
+}
+
+.join-info p {
+  margin: 0;
+
+  color: #666d70;
+
+  font-family: "JetBrains Mono", monospace;
+  font-size: 8px;
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   JOIN BUTTON
+========================================================= */
+
+.join-submit {
+  width: 100%;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 17px;
+
+  border: 1px solid #a9faff;
+  border-radius: 5px;
+
+  background: #dfffff;
+  color: #172e32;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 8px 30px rgba(0, 229, 255, 0.13);
+
+  transition: 0.2s ease;
+}
+
+.join-submit span {
+  font-size: 18px;
+  line-height: 0;
+}
+
+.join-submit:hover {
+  transform: translateY(-2px);
+
+  background: #eaffff;
+
+  box-shadow:
+    0 12px 38px rgba(0, 229, 255, 0.25);
+}
+
+.join-submit:active {
+  transform: translateY(0);
+}
+
+
+/* =========================================================
+   CANCEL
+========================================================= */
+
+.join-cancel {
+  margin-top: 18px;
+  text-align: center;
+}
+
+.join-cancel button {
+  border: none;
+  background: transparent;
+
+  color: #555b5e;
+
+  font-family: "JetBrains Mono", monospace;
+  font-size: 8px;
+  letter-spacing: 0.1em;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.join-cancel button:hover {
+  color: #9d5cff;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.join-footer {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+
+  margin-top: 25px;
+  padding-top: 18px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.055);
+}
+
+.join-footer span {
+  color: #41474a;
+
+  font-family: "JetBrains Mono", monospace;
+  font-size: 7px;
+  letter-spacing: 0.08em;
+}
+
+.join-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.join-logo img {
+  width: 180px;
+  height: 60px;
+  object-fit: contain;
+  display: block;
+}
+
+
+/* INLINE ERROR MESSAGE */
+
+.join-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  margin: 12px 0;
+
+  background: rgba(255, 75, 92, 0.07);
+  border: 1px solid rgba(255, 75, 92, 0.3);
+  border-radius: 6px;
+
+  color: #ff737f;
+  animation: join-error-enter 0.2s ease;
+}
+
+.join-error-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+
+  border: 1px solid #ff737f;
+  border-radius: 50%;
+
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.join-error p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+@keyframes join-error-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* BUTTON LOADING STATE */
+
+.join-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.join-cancel button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+
+/* =========================================================
+   ANIMATION
+========================================================= */
+
+@keyframes joinFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes joinSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 520px) {
+  .join-overlay {
+    padding: 15px;
+  }
+
+  .join-card {
+    padding: 30px 24px;
+  }
+
+  .join-heading h2 {
+    font-size: 32px;
+  }
+
+  .join-footer {
+    gap: 9px;
+  }
+
+  .join-footer span {
+    font-size: 6px;
+  }
+}
