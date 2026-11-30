@@ -3,6 +3,7 @@ import "./createrift.css";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import coderiftLogo from "../assets/coderift_logo-removebg-preview.png";
+import {API_URL} from "../config.js";
 
 function CreateRift({ onClose, onCreate, user }) {
   const [maxPlayers, setMaxPlayers] = useState(2);
@@ -22,7 +23,7 @@ function CreateRift({ onClose, onCreate, user }) {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        "http://localhost:5000/api/rift/create-rift",
+        `${API_URL}/api/rift/create-rift`,
         {
           method: "POST",
           headers: {

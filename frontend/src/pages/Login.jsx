@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import coderiftLogo from "../assets/coderift_logo-removebg-preview.png";
+import {API_URL} from "../config.js";
 
 function Login({ onClose, onSwitchSignup }) {
   const navigate = useNavigate();
@@ -65,7 +66,7 @@ function Login({ onClose, onSwitchSignup }) {
       setLoading(true);
 
       const response = await fetch(
-        "http://localhost:5000/api/auth/login",
+        `${API_URL}/api/auth/login`,
         {
           method: "POST",
           headers: {
@@ -106,7 +107,7 @@ function Login({ onClose, onSwitchSignup }) {
       setLoading(true);
 
       const response = await fetch(
-        "http://localhost:5000/api/auth/forgot-password/send-otp",
+        `${API_URL}/api/auth/forgot-password/send-otp`,
         {
           method: "POST",
           headers: {
@@ -152,7 +153,7 @@ function Login({ onClose, onSwitchSignup }) {
       setLoading(true);
 
       const response = await fetch(
-        "http://localhost:5000/api/auth/forgot-password/send-otp",
+        `${API_URL}/api/auth/forgot-password/send-otp`,
         {
           method: "POST",
           headers: {
@@ -204,7 +205,7 @@ function Login({ onClose, onSwitchSignup }) {
       setLoading(true);
 
       const response = await fetch(
-        "http://localhost:5000/api/auth/forgot-password/verify-otp",
+        `${API_URL}/api/auth/forgot-password/verify-otp`,
         {
           method: "POST",
           headers: {

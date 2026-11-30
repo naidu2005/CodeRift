@@ -7,6 +7,7 @@ import Leaderboard from "../components/Leaderboard";
 import "./game.css";
 import RoundTransition from "../components/RoundTransition";
 import coderiftLogo from "../assets/coderift_logo-removebg-preview.png";
+import { API_URL, SOCKET_URL } from "../config.js";
 
 function Game() {
   const { roomCode } = useParams();
@@ -40,7 +41,7 @@ const [previousRoundResults, setPreviousRoundResults] = useState([]);
 
     const token = localStorage.getItem("token");
 
-const socket = io("http://localhost:5000", {
+const socket = io(`${SOCKET_URL}`, {
   auth: {
     token,
   },
@@ -131,7 +132,7 @@ const runCode = async () => {
     const token = localStorage.getItem("token");
 
     const response = await fetch(
-      "http://localhost:5000/api/code/run",
+      `${API_URL}/api/code/run`,
       {
         method: "POST",
         headers: {
@@ -194,7 +195,7 @@ const submitSolution = async () => {
     const token = localStorage.getItem("token");
 
     const response = await fetch(
-      "http://localhost:5000/api/code/submit",
+      `${API_URL}/api/code/submit`,
       {
         method: "POST",
         headers: {
@@ -246,7 +247,7 @@ useEffect(() => {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/rift/get-rift/${roomCode}`,
+        `${API_URL}/api/rift/get-rift/${roomCode}`,
         {
           method: "GET",
           headers: {

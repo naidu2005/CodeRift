@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import "./leaderboard.css";
-
+import {API_URL} from "../config.js";
 function Leaderboard({ roomCode }) {
     const [players, setPlayers] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -13,7 +13,7 @@ useEffect(() => {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/rift/get-leaderboard/${roomCode}`,
+        `${API_URL}/api/rift/get-leaderboard/${roomCode}`,
         {
           method: "GET",
           headers: {

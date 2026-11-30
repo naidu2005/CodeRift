@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import coderiftLogo from "../assets/coderift_logo-removebg-preview.png";
-
+import {API_URL} from "../config.js";
 function Signup({ onClose, onSwitchLogin }) {
   const [showPassword, setShowPassword] = useState(false);
   const [otpStep, setOtpStep] = useState(false);
@@ -56,7 +56,7 @@ function Signup({ onClose, onSwitchLogin }) {
       setLoading(true);
 
       const response = await fetch(
-        "http://localhost:5000/api/auth/send-otp",
+        `${API_URL}/api/auth/send-otp`,
         {
           method: "POST",
           headers: {
@@ -96,7 +96,7 @@ function Signup({ onClose, onSwitchLogin }) {
       setLoading(true);
 
       const response = await fetch(
-        "http://localhost:5000/api/auth/send-otp",
+        `${API_URL}/api/auth/send-otp`,
         {
           method: "POST",
           headers: {
@@ -136,7 +136,7 @@ function Signup({ onClose, onSwitchLogin }) {
       setLoading(true);
 
       const response = await fetch(
-        "http://localhost:5000/api/auth/verify-otp",
+        `${API_URL}/api/auth/verify-otp`,
         {
           method: "POST",
           headers: {

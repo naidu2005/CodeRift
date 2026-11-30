@@ -5,6 +5,7 @@ import MatchHistoryModal from "../components/MatchHistoryModal";
 import { useState, useEffect } from "react";
 import crp from "../assets/coderift_passport_logo-removebg-preview.png";
 import coderiftLogo from "../assets/coderift_logo-removebg-preview.png";
+import {API_URL} from "../config.js";
 function Dashboard({  onLogout }) {
 const [showCreateRift, setShowCreateRift] = useState(false);
 const [showJoinRift, setShowJoinRift] = useState(false);
@@ -14,13 +15,7 @@ const [matchHistory, setMatchHistory] = useState([]);
 const [statsLoading, setStatsLoading] = useState(true);
 const [showFullHistory, setShowFullHistory] = useState(false);
 const [showProfile, setShowProfile] = useState(false);
-<button
-  className="dashboard-avatar"
-  onClick={() => setShowProfile(!showProfile)}
-  title="Profile"
->
-  {user?.username?.charAt(0)?.toUpperCase() || "N"}
-</button>
+
 
 const fetchStats = async () => {
   if (!user?.id) return;
@@ -29,7 +24,7 @@ const fetchStats = async () => {
     const token = localStorage.getItem("token");
 
     const response = await fetch(
-      "http://localhost:5000/api/rift/dashboard-stats",
+      `${API_URL}/api/rift/dashboard-stats`,
       {
         method: "GET",
         headers: {

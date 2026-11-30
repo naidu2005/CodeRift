@@ -3,7 +3,7 @@ import "./joinrift.css";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import coderiftLogo from "../assets/coderift_logo-removebg-preview.png";
-
+import {API_URL} from "../config.js";
 function JoinRift({ onClose, user }) {
   const [roomCode, setRoomCode] = useState("");
   const [error, setError] = useState("");
@@ -29,7 +29,7 @@ function JoinRift({ onClose, user }) {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        "http://localhost:5000/api/rift/join-rift",
+        `${API_URL}/api/rift/join-rift`,
         {
           method: "POST",
           headers: {

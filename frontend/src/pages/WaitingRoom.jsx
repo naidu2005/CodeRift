@@ -4,7 +4,7 @@ import { useParams } from "react-router-dom";
 import "./waitingroom.css";
 import { io } from "socket.io-client";
 import coderiftLogo from "../assets/coderift_logo-removebg-preview.png";
-
+import {API_URL,SOCKET_URL} from "../config.js";
 function WaitingRoom() {
   const { roomCode } = useParams();
 
@@ -21,7 +21,7 @@ const startRift = async () => {
     const token = localStorage.getItem("token");
 
     const response = await fetch(
-      "http://localhost:5000/api/rift/start-rift",
+      `${API_URL}/api/rift/start-rift`,
       {
         method: "POST",
         headers: {
@@ -52,7 +52,7 @@ const fetchRift = useCallback(async () => {
     const token = localStorage.getItem("token");
 
     const response = await fetch(
-      `http://localhost:5000/api/rift/get-rift/${roomCode}`,
+      `${API_URL}/api/rift/get-rift/${roomCode}`,
       {
         method: "GET",
         headers: {
@@ -88,7 +88,7 @@ const fetchRift = useCallback(async () => {
 useEffect(() => {
   const token = localStorage.getItem("token");
 
-const socket = io("http://localhost:5000", {
+const socket = io(`${SOCKET_URL}`, {
   auth: {
     token,
   },
