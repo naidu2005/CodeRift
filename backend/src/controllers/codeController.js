@@ -591,7 +591,35 @@ return res.json({
 // EXPORT
 // ========================================
 
+async function testJudge0(req, res) {
+    try {
+        const response = await require("axios").get(
+            "https://ce.judge0.com/about",
+            { timeout: 15000 }
+        );
+
+        return res.json({
+            success: true,
+            status: response.status,
+            data: response.data
+        });
+    } catch (error) {
+        console.error(
+            "Judge0 connectivity test:",
+            error.response?.data || error.message
+        );
+
+        return res.status(502).json({
+            success: false,
+            message: "Judge0 connectivity test failed",
+            status: error.response?.status || null,
+            error: error.response?.data || error.message
+        });
+    }
+}
 module.exports = {
     runCode,
+    testJudge0,
+
     submitSolution
 };
