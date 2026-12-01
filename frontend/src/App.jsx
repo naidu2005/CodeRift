@@ -1,5 +1,11 @@
 
-import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+  useNavigate,
+} from "react-router-dom";
 
 import Landing from "./pages/Landing";
 import Dashboard from "./pages/Dashboard";
@@ -7,6 +13,16 @@ import CreateRift from "./pages/CreateRift";
 import WaitingRoom from "./pages/WaitingRoom";
 import Game from "./pages/Game";
 import NotFound from "./pages/NotFound";
+
+function ProtectedRoute({ children }) {
+  const token = localStorage.getItem("token");
+
+  if (!token) {
+    return <Navigate to="/" replace />;
+  }
+
+  return children;
+}
 
 function DashboardWrapper() {
   const navigate = useNavigate();
@@ -17,7 +33,11 @@ function DashboardWrapper() {
     navigate("/", { replace: true });
   };
 
-  return <Dashboard onLogout={handleLogout} />;
+  return (
+    <ProtectedRoute>
+      <Dashboard onLogout={handleLogout} />
+    </ProtectedRoute>
+  );
 }
 
 function App() {
@@ -25,10 +45,39 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Landing />} />
-        <Route path="/dashboard" element={<DashboardWrapper />} />
-        <Route path="/create-rift" element={<CreateRift />} />
-        <Route path="/waiting-room/:roomCode" element={<WaitingRoom />} />
-        <Route path="/game/:roomCode" element={<Game />} />
+
+        <Route
+          path="/dashboard"
+          element={<DashboardWrapper />}
+        />
+
+        <Route
+          path="/create-rift"
+          element={
+            <ProtectedRoute>
+              <CreateRift />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/waiting-room/:roomCode"
+          element={
+            <ProtectedRoute>
+              <WaitingRoom />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/game/:roomCode"
+          element={
+            <ProtectedRoute>
+              <Game />
+            </ProtectedRoute>
+          }
+        />
+
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
