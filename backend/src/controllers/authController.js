@@ -407,12 +407,21 @@ const sendPasswordResetOTP = async (req, res) => {
         );
 
         // Send OTP email
-        await transporter.sendMail({
-            from: process.env.EMAIL_USER,
-            to: normalizedEmail,
-            subject: "CodeRift Password Reset OTP",
-            text: `Your CodeRift password reset OTP is ${otp}. It expires in 5 minutes.`,
-        });
+await transporter.sendMail({
+    from: process.env.EMAIL_USER,
+    to: normalizedEmail,
+    subject: "CodeRift Password Reset OTP",
+    text: `Your CodeRift password reset OTP is ${otp}. It expires in 5 minutes. Do not share this code with anyone.`,
+    html: `
+      <div style="font-family: Arial, sans-serif; padding: 20px;">
+        <h2>CodeRift Password Reset</h2>
+        <p>Your password reset OTP is:</p>
+        <h1 style="letter-spacing: 6px;">${otp}</h1>
+        <p>This OTP expires in 5 minutes.</p>
+        <p>Do not share this code with anyone.</p>
+      </div>
+    `,
+});
 
         return res.status(200).json({
             message: "Password reset OTP sent successfully.",
