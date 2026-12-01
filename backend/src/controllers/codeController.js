@@ -592,19 +592,38 @@ return res.json({
 // ========================================
 async function testJudge0(req, res) {
     try {
-        const result = await submitCode(
-            'public class Main { public static void main(String[] args) { System.out.println("CodeRift Judge0 OK"); } }',
-            62,
-            ""
+        const axios = require("axios");
+
+        const response = await axios.post(
+            "https://ce.judge0.com/submissions",
+            {
+                source_code: Buffer.from(
+                    'public class Main { public static void main(String[] args) { System.out.println("CodeRift Judge0 OK"); } }'
+                ).toString("base64"),
+                language_id: 62,
+                stdin: ""
+            },
+            {
+                params: {
+                    base64_encoded: true,
+                    wait: false
+                },
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                timeout: 20000
+            }
         );
 
         return res.json({
             success: true,
-            result
+            status: response.status,
+            token: response.data.token
         });
+
     } catch (error) {
         console.error(
-            "Judge0 submission test:",
+            "Judge0 submission creation test:",
             error.response?.data || error.message
         );
 
