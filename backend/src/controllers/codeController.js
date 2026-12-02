@@ -595,35 +595,29 @@ async function testJudge0(req, res) {
         const axios = require("axios");
 
         const response = await axios.post(
-            "https://ce.judge0.com/submissions",
+            "https://api.onlinecompiler.io/api/run-code-sync/",
             {
-                source_code: Buffer.from(
-                    'public class Main { public static void main(String[] args) { System.out.println("CodeRift Judge0 OK"); } }'
-                ).toString("base64"),
-                language_id: 62,
-                stdin: ""
+                compiler: "openjdk-25",
+                code: 'public class Main { public static void main(String[] args) { System.out.println("CodeRift OK"); } }',
+                input: ""
             },
             {
-                params: {
-                    base64_encoded: true,
-                    wait: false
-                },
                 headers: {
+                    Authorization: process.env.ONLINECOMPILER_API_KEY,
                     "Content-Type": "application/json"
                 },
-                timeout: 20000
+                timeout: 45000
             }
         );
 
         return res.json({
             success: true,
-            status: response.status,
-            token: response.data.token
+            result: response.data
         });
 
     } catch (error) {
         console.error(
-            "Judge0 submission creation test:",
+            "OnlineCompiler test:",
             error.response?.data || error.message
         );
 
