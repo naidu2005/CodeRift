@@ -597,8 +597,8 @@ async function testJudge0(req, res) {
         const response = await axios.post(
             "https://api.onlinecompiler.io/api/run-code-sync/",
             {
-                compiler: "openjdk-25",
-                code: 'public class Main { public static void main(String[] args) { System.out.println("CodeRift OK"); } }',
+                compiler: "g++-15",
+                code: '#include <iostream>\nusing namespace std;\nint main() { cout << "CodeRift C++ OK" << endl; return 0; }',
                 input: ""
             },
             {
@@ -616,10 +616,7 @@ async function testJudge0(req, res) {
         });
 
     } catch (error) {
-        console.error(
-            "OnlineCompiler test:",
-            error.response?.data || error.message
-        );
+        console.error("OnlineCompiler C++ test:", error.response?.data || error.message);
 
         return res.status(502).json({
             success: false,
