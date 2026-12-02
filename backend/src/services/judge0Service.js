@@ -1,50 +1,60 @@
+
 const axios = require("axios");
 
-const JUDGE0_URL = "https://ce.judge0.com";
+const ONLINECOMPILER_URL =
+    "https://api.onlinecompiler.io/api/run-code-sync/";
+
+const COMPILER_MAP = {
+    54: "g++-15",
+    71: "python-3.14",
+    62: "openjdk-25",
+    63: "nodejs-24"
+};
 
 async function submitCode(sourceCode, languageId, stdin = "") {
+    const apiKey = process.env.ONLINECOMPILER_API_KEY;
+
+    if (!apiKey) {
+        throw new Error("OnlineCompiler API key is missing");
+    }
+
+    const compiler = COMPILER_MAP[Number(languageId)];
+
+    if (!compiler) {
+        throw new Error(`Unsupported language ID: ${languageId}`);
+    }
+
     const response = await axios.post(
-        `${JUDGE0_URL}/submissions`,
+        ONLINECOMPILER_URL,
         {
-            source_code: Buffer.from(sourceCode, "utf8").toString("base64"),
-            language_id: Number(languageId),
-            stdin: Buffer.from(stdin, "utf8").toString("base64")
+            compiler,
+            code: sourceCode,
+            input: stdin
         },
         {
-            params: {
-                base64_encoded: true,
-                wait: true
-            },
             headers: {
+                Authorization: apiKey,
                 "Content-Type": "application/json"
-            }
+            },
+            timeout: 45000
         }
     );
 
-    return decodeJudge0Result(response.data);
+    const result = response.data;
+
+    return {
+        stdout: result.output || "",
+        stderr: result.error || "",
+        compile_output: null,
+        message: result.error || "",
+        exit_code: result.exit_code,
+        status: result.status,
+        signal: result.signal,
+        truncated: result.truncated,
+        time: result.time,
+        memory: result.memory
+    };
 }
-
-
-// Decode Judge0's output back into normal strings
-function decodeJudge0Result(result) {
-    const fields = [
-        "stdout",
-        "stderr",
-        "compile_output",
-        "message"
-    ];
-
-    for (const field of fields) {
-        if (result[field]) {
-            result[field] = Buffer
-                .from(result[field], "base64")
-                .toString("utf8");
-        }
-    }
-
-    return result;
-}
-
 
 module.exports = {
     submitCode
