@@ -184,6 +184,7 @@ else {
                 Number(languageId),
                 ""
             );
+            console.log("ONLINECOMPILER RESULT:", JSON.stringify(result, null, 2));
 
             // Compilation error
             if (result.compile_output) {
