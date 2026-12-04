@@ -1,6 +1,6 @@
 const { pool } = require("../config/database");
 const { getIO } = require("../socket");
-
+const { generateStarterCode } = require("../services/starterCodeService");
 
 const createRift = async (req, res) => {
   try {
@@ -232,6 +232,10 @@ const getRift = async (req, res) => {
       );
 
       question = questionResult.rows[0] || null;
+
+if (question?.judge_config) {
+    question.starter_codes = generateStarterCode(question.judge_config);
+}
     }
 
     // 4. Fetch players
@@ -297,6 +301,10 @@ const startRound = async (riftId, roomCode, roundNumber) => {
 );
 
 const question = fullQuestionResult.rows[0];
+
+if (question?.judge_config) {
+    question.starter_codes = generateStarterCode(question.judge_config);
+}
 
     if (questionResult.rows.length === 0) {
       console.error(

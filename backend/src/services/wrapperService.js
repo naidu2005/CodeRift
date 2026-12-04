@@ -44,10 +44,7 @@ function generateCppWrapper(sourceCode, judgeConfig, testCaseInput) {
                 "output_parameter required for mutated_parameter mode"
             );
         }
-
-        functionCall = `
-    solution.${function_name}(${functionArguments});
-`;
+if (output_mode === "mutated_parameter")
 
         outputCode = generateCppOutputCode(
             parameters,
@@ -842,11 +839,10 @@ function generateJavaScriptWrapper(sourceCode, judgeConfig, testCaseInput) {
                 "output_parameter required for mutated_parameter mode"
             );
         }
-
-        functionCall = `
-${function_name}(${functionArguments});
+functionCall = `
+const solution = new Solution();
+solution.${function_name}(${functionArguments});
 `;
-
         outputCode = generateJavaScriptMutatedOutput(
             parameters,
             output_parameter
@@ -854,8 +850,9 @@ ${function_name}(${functionArguments});
 
     } else {
 
-        functionCall = `
-const result = ${function_name}(${functionArguments});
+functionCall = `
+const solution = new Solution();
+const result = solution.${function_name}(${functionArguments});
 `;
 
         outputCode = `
