@@ -326,22 +326,6 @@ const roundDurationSeconds =
 if (question.judge_config) {
   question.starter_codes = generateStarterCode(question.judge_config);
 }
-
-const question = fullQuestionResult.rows[0];
-
-if (question?.judge_config) {
-    question.starter_codes = generateStarterCode(question.judge_config);
-}
-
-    if (questionResult.rows.length === 0) {
-      console.error(
-        `No question assigned for round ${roundNumber}`
-      );
-      return;
-    }
-
-    const questionId = questionResult.rows[0].question_id;
-
     const roundResult = await pool.query(
       `INSERT INTO rounds
     (rift_id, round_number, question_id, status, starts_at, ends_at)
