@@ -13,7 +13,7 @@ function Game() {
   const { roomCode } = useParams();
 
   const [code, setCode] = useState("");
-  const [language, setLanguage] = useState("cpp");
+  const [language, setLanguage] = useState("java");
   const [submitting, setSubmitting] = useState(false);
   const [rift, setRift] = useState(null);
   const [question, setQuestion] = useState(null);
@@ -401,7 +401,6 @@ if (isTransitioning) {
             value={language}
             onChange={handleLanguageChange}
           >
-            <option value="cpp">C++</option>
             <option value="python">Python</option>
             <option value="java">Java</option>
             <option value="javascript">JavaScript</option>
