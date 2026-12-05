@@ -1,11 +1,13 @@
 
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "./leaderboard.css";
 import {API_URL} from "../config.js";
 function Leaderboard({ roomCode }) {
     const [players, setPlayers] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const navigate = useNavigate();
 
 useEffect(() => {
   const fetchLeaderboard = async () => {
@@ -128,6 +130,14 @@ useEffect(() => {
                 </div>
 
             </div>
+            <div className="lb-actions">
+    <button
+        className="lb-dashboard-btn"
+        onClick={() => navigate("/dashboard")}
+    >
+        BACK TO DASHBOARD
+    </button>
+</div>
         </section>
     );
 }

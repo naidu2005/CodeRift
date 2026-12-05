@@ -83,13 +83,15 @@ function RoundTransition({
                       {player.username}
                     </span>
 
-                    <span className="result-score">
-                      {player.verdict === "Accepted"
-                        ? "Accepted"
-                        : "Not solved"}
-                      {" · "}
-                      +{player.score} pts
-                    </span>
+<span className={`result-score ${
+  String(player.verdict).toLowerCase() === "accepted"
+    ? "result-accepted"
+    : "result-failed"
+}`}>
+  {String(player.verdict).toLowerCase() === "accepted"
+    ? `Accepted · +${player.score} pts`
+    : "Not solved"}
+</span>
                   </div>
                 ))}
               </div>

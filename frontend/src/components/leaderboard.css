@@ -201,3 +201,41 @@
         min-width: 600px;
     }
 }
+
+.lb-actions {
+    display: flex;
+    justify-content: center;
+    margin: 30px auto 10px;
+}
+
+.lb-dashboard-btn {
+    padding: 14px 28px;
+    background: #9d5cff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.lb-dashboard-btn:hover {
+    background: #8240e8;
+    transform: translateY(-2px);
+}
+
+.lb-dashboard-btn:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+.result-accepted {
+    color: #55d9a0;
+}
+
+.result-failed {
+    color: #ff7777;
+}
