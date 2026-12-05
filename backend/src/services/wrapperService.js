@@ -37,29 +37,7 @@ function generateCppWrapper(sourceCode, judgeConfig, testCaseInput) {
     let functionCall;
     let outputCode;
 
-    if (output_mode === "mutated_parameter") {
-
-        if (!output_parameter) {
-            throw new Error(
-                "output_parameter required for mutated_parameter mode"
-            );
-        }
 if (output_mode === "mutated_parameter")
-
-        outputCode = generateCppOutputCode(
-            parameters,
-            output_parameter
-        );
-
-    } else {
-
-        functionCall = `
-    ${return_type} result =
-        solution.${function_name}(${functionArguments});
-`;
-
-        outputCode = generateOutputCode(return_type);
-    }
 
     return `
 #include <bits/stdc++.h>
