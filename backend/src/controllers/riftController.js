@@ -293,12 +293,39 @@ const startRound = async (riftId, roomCode, roundNumber) => {
       [riftId, roundNumber]
     );
 
-    const fullQuestionResult = await pool.query(
+if (questionResult.rows.length === 0) {
+  console.error(`No question assigned for round ${roundNumber}`);
+  return;
+}
+
+const questionId = questionResult.rows[0].question_id;
+
+const fullQuestionResult = await pool.query(
   `SELECT *
    FROM questions
    WHERE id = $1`,
-  [questionResult.rows[0].question_id]
+  [questionId]
 );
+
+const question = fullQuestionResult.rows[0];
+
+if (!question) {
+  console.error(`Question ${questionId} not found`);
+  return;
+}
+
+const durationMap = {
+  easy: 180,
+  medium: 300,
+  hard: 480
+};
+
+const roundDurationSeconds =
+  durationMap[String(question.difficulty).toLowerCase()] || 180;
+
+if (question.judge_config) {
+  question.starter_codes = generateStarterCode(question.judge_config);
+}
 
 const question = fullQuestionResult.rows[0];
 
@@ -364,14 +391,15 @@ if (question?.judge_config) {
         clearInterval(countdownInterval);
 
         // Start the round
-        const result = await pool.query(
-          `UPDATE rifts
+const result = await pool.query(
+  `UPDATE rifts
    SET status = 'playing',
-       started_at = NOW()
+       started_at = NOW(),
+       round_duration_seconds = $2
    WHERE id = $1
    RETURNING started_at`,
-          [riftId]
-        );
+  [riftId, roundDurationSeconds]
+);
 
         const startedAt = result.rows[0].started_at;
 
@@ -381,13 +409,14 @@ await pool.query(
        starts_at = $1::timestamptz,
        ends_at = $1::timestamptz + ($2::int * INTERVAL '1 second')
    WHERE id = $3`,
-  [startedAt, rift.round_duration_seconds, roundId]
+[startedAt, roundDurationSeconds, roundId]
 );
 
 io.to(roomCode).emit("rift-playing", {
   startedAt,
   round: roundNumber,
-  question
+  question,
+  roundDurationSeconds
 });
         // Round timer
         setTimeout(async () => {
@@ -470,7 +499,7 @@ io.to(roomCode).emit("round-ended", {
             );
           }
 
-        }, rift.round_duration_seconds * 1000);
+        }, roundDurationSeconds * 1000);
       }
 
     }, 1000);

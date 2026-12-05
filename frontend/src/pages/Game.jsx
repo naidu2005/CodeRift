@@ -16,6 +16,7 @@ function Game() {
   const [language, setLanguage] = useState("java");
   const [submitting, setSubmitting] = useState(false);
   const [rift, setRift] = useState(null);
+  const roundDurationRef = useRef(180);
   const [question, setQuestion] = useState(null);
   const [loading, setLoading] = useState(true);
   const [timeLeft, setTimeLeft] = useState(0);
@@ -69,10 +70,10 @@ const socket = io(`${SOCKET_URL}`, {
         (Date.now() - startTime) / 1000
       );
 
-      const remaining = Math.max(
-        rift.round_duration_seconds - elapsed,
-        0
-      );
+const remaining = Math.max(
+  roundDurationRef.current - elapsed,
+  0
+);
 
       setTimeLeft(remaining);
     };
@@ -91,7 +92,8 @@ socket.on("countdown-tick", ({ countdown, round }) => {
   setRoundCountdown(countdown);
 });
 
-socket.on("rift-playing", ({ startedAt, round, question }) => {
+socket.on("rift-playing", ({ startedAt, round, question, roundDurationSeconds }) => {
+  roundDurationRef.current = roundDurationSeconds || 180;
   console.log(`Round ${round} started:`, question.title);
 
   startTime = new Date(startedAt).getTime();
@@ -265,6 +267,7 @@ useEffect(() => {
       }
 
       setRift(data.rift);
+      roundDurationRef.current = data.rift.round_duration_seconds || 180;
       setQuestion(data.question);
 
       console.log("Question:", data.question);
